@@ -27,7 +27,7 @@ def build_and_train_pipeline(data_path="AmesHousing.csv"):
     ])
 
     categorical_transformer = Pipeline(steps=[
-        ('imputer', SimpleImputer(strategy='most_frequent')),
+        ('imputer', SimpleImputer(strategy='constant', fill_value='NA')),
         ('onehot', OneHotEncoder(handle_unknown='ignore'))
     ])
 
