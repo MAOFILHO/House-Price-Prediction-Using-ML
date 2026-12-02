@@ -17,3 +17,7 @@ jobs:
         run: python -m compileall -q .
       - name: Lint (syntax errors and undefined names)
         run: pipx run ruff check --select E9,F63,F7,F82 .
+      - name: Install dependencies
+        run: pip install pandas scikit-learn streamlit joblib pytest
+      - name: Test (train model, then predict through the app)
+        run: python -m pytest -q tests
