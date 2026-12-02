@@ -42,7 +42,7 @@ input_data = pd.DataFrame({
     'Foundation': ['PConc'],
     'Misc Val': [0],
     'Fireplaces': [0],
-    'Bsmt Unf SF': [400],
+    'Bsmt Unf SF': [max(total_bsmt_sf - 500, 0)],  # Total Bsmt SF = BsmtFin SF 1 + BsmtFin SF 2 + Bsmt Unf SF
     'Low Qual Fin SF': [0],
     'Land Contour': ['Lvl'],
     'Bldg Type': ['1Fam'],
@@ -71,7 +71,7 @@ input_data = pd.DataFrame({
     'Kitchen AbvGr': [1],
     'Paved Drive': ['Y'],
     'Year Remod/Add': [2000],
-    'Garage Area': [500],
+    'Garage Area': [garage_cars * 264],  # 264 sq ft per car, the dataset median
     'Pool QC': ['NA'],
     'Electrical': ['SBrkr'],
     'Roof Matl': ['CompShg'],
@@ -89,7 +89,7 @@ input_data = pd.DataFrame({
     'Pool Area': [0],
     'Exter Qual': ['TA'],
     'Garage Finish': ['Unf'],
-    'Mas Vnr Type': ['None'],
+    'Mas Vnr Type': ['NA'],
     'Mas Vnr Area': [0],
     'Garage Yr Blt': [1990],
     'Enclosed Porch': [0],
@@ -101,7 +101,7 @@ input_data = pd.DataFrame({
     'BsmtFin Type 1': ['GLQ'],
     'Lot Frontage': [60],
     'BsmtFin SF 2': [0],
-    '2nd Flr SF': [0],
+    '2nd Flr SF': [max(gr_liv_area - first_flr_sf, 0)],  # Gr Liv Area = 1st Flr SF + 2nd Flr SF
 
     # Features defined by the user
     'Lot Area': [lot_area],
